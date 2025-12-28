@@ -131,11 +131,11 @@
             position: absolute;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #7ff5d4 0%, #4dd4ac 50%, #2ab896 100%);
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1744 50%, #c2185b 100%);
             border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
             box-shadow: 
                 inset 0 0 30px rgba(255, 255, 255, 0.3),
-                0 0 30px rgba(127, 245, 212, 0.4);
+                0 0 30px rgba(255, 107, 157, 0.4);
         }
 
         .petal::after {
@@ -257,7 +257,7 @@
         .stem {
             width: 6px;
             height: 180px;
-            background: linear-gradient(to bottom, #4dd4ac 0%, #2d7a5e 50%, #1e5128 100%);
+            background: linear-gradient(to bottom, #66bb6a 0%, #2d7a3e 50%, #1b5e20 100%);
             border-radius: 3px;
             transform: scaleY(0);
             transform-origin: top;
@@ -286,7 +286,7 @@
             position: absolute;
             width: 40px;
             height: 25px;
-            background: linear-gradient(135deg, #4dd4ac 0%, #2d7a5e 100%);
+            background: linear-gradient(135deg, #66bb6a 0%, #2d7a3e 100%);
             border-radius: 0 80% 80% 80%;
             opacity: 0;
             box-shadow: inset 2px 2px 5px rgba(255, 255, 255, 0.2);
@@ -348,7 +348,7 @@
             position: absolute;
             width: 20px;
             height: 12px;
-            background: linear-gradient(135deg, #3aa876 0%, #2d7a5e 100%);
+            background: linear-gradient(135deg, #66bb6a 0%, #2d7a3e 100%);
             border-radius: 0 50% 50% 50%;
             opacity: 0;
             animation: fernGrow 0.5s ease-out forwards;
@@ -364,8 +364,8 @@
         }
 
         .particle.cyan {
-            background: radial-gradient(circle, #7ff5d4, #4dd4ac);
-            box-shadow: 0 0 15px #7ff5d4;
+            background: radial-gradient(circle, #ff6b9d, #ff1744);
+            box-shadow: 0 0 15px #ff6b9d;
         }
 
         .particle.yellow {
@@ -395,14 +395,14 @@
         .message {
             position: absolute;
             bottom: 8%;
-            color: #7ff5d4;
+            color: #ff6b9d;
             font-size: 28px;
             text-align: center;
             opacity: 0;
             animation: messageAppear 2s ease-out 3.5s forwards;
             text-shadow: 
-                0 0 20px rgba(127, 245, 212, 0.6),
-                0 0 40px rgba(127, 245, 212, 0.4);
+                0 0 20px rgba(255, 107, 157, 0.6),
+                0 0 40px rgba(255, 107, 157, 0.4);
             font-weight: 300;
             letter-spacing: 2px;
         }
@@ -412,6 +412,94 @@
                 opacity: 1;
                 transform: translateY(-10px);
             }
+        }
+
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .popup-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .popup-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d1b3d 100%);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            box-shadow: 
+                0 0 50px rgba(255, 107, 157, 0.3),
+                inset 0 0 30px rgba(255, 107, 157, 0.1);
+            border: 2px solid rgba(255, 107, 157, 0.3);
+        }
+
+        .popup-overlay.active .popup-content {
+            transform: scale(1);
+        }
+
+        .popup-content h2 {
+            color: #ff6b9d;
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+        }
+
+        .popup-content p {
+            color: #fff;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1744 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .close-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.6);
+        }
+
+        .flower {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .flower:hover {
+            transform: scale(1.05);
+        }
+
+        .flower.main:hover {
+            transform: scale(1.35);
+        }
+
+        .flower.side:hover {
+            transform: scale(0.95);
         }
 
         @media (max-width: 768px) {
@@ -428,6 +516,15 @@
             .message {
                 font-size: 20px;
                 bottom: 5%;
+            }
+            .popup-content {
+                padding: 30px 20px;
+            }
+            .popup-content h2 {
+                font-size: 24px;
+            }
+            .popup-content p {
+                font-size: 16px;
             }
         }
     </style>
@@ -503,9 +600,40 @@
         </div>
 
         <div class="message">Thinking of you... 💕</div>
+
+
+        <div class="popup-overlay" id="popupOverlay">
+            <div class="popup-content">
+                <h2>SEND NUDES 💕</h2>
+                <p>just kidding.... miss you thoda sa</p>
+                <button class="close-btn" onclick="closePopup()">Close ✨</button>
+            </div>
+        </div>
+
     </div>
 
     <script>
+        // Popup functions
+        function openPopup() {
+            document.getElementById('popupOverlay').classList.add('active');
+        }
+
+        function closePopup() {
+            document.getElementById('popupOverlay').classList.remove('active');
+        }
+
+        // Close popup when clicking outside
+        document.getElementById('popupOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePopup();
+            }
+        });
+
+        // Add click event to all flowers
+        document.querySelectorAll('.flower').forEach(flower => {
+            flower.addEventListener('click', openPopup);
+        });
+
         // Create grass blades
         const grassContainer = document.getElementById('grassContainer');
         const grassCount = 80;
